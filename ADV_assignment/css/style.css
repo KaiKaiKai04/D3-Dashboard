@@ -1,0 +1,734 @@
+/* css/style.css */
+
+/* ======== Global ======== */
+:root{
+  --topbar-h: 52px;
+  --topbar-bg: #3a4a59;
+  --topbar-fg: #f4f7fb;
+  --gap: 16px;
+  --card-radius: 16px;
+  --bg: #DAF0F7;
+  --card-bg: #f5fcff;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  overflow: auto;
+}
+
+/* ======== Top Bar ======== */
+.topbar {
+  height: var(--topbar-h);
+  width: 100%;
+  background: var(--topbar-bg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* brand left, filters right */
+  width: 100%;
+  gap: 20px;
+}
+
+.topbar__brand {
+  color: var(--topbar-fg);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* filters sitting inside the top bar, on the right */
+.topbar__filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: nowrap;             
+}
+
+/* ===== Topbar Button ===== */
+.topbar__btn{
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.12);
+  color: var(--topbar-fg);
+  cursor: pointer;
+  transition: transform .08s ease, background .12s ease, border-color .12s ease;
+}
+
+.topbar__btn:hover{
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.topbar__btn:active{
+  transform: translateY(1px);
+}
+
+/* ===== Dashboard Functions Modal ===== */
+.df-modal{
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 9999;
+}
+
+.df-modal.is-open{
+  display: block;
+}
+
+.df-backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.df-card{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(520px, calc(100vh - 32px));
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+}
+
+.df-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.df-title{
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.df-close{
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #111827;
+  cursor: pointer;
+}
+
+.df-close:hover{
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.df-body{
+  padding: 12px 14px 14px;
+  color: #111827;
+  font-size: 12px;
+}
+
+.df-list{
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.55;
+}
+
+.df-list ul{
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.df-note{
+  margin-top: 10px;
+  padding: 10px;
+  background: #374151;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  color: #f9fafb;
+}
+
+/* ===== Dashboard Coach Mark ===== */
+.df-coach{
+  position: fixed;
+  z-index: 9998;
+  display: none;
+  pointer-events: none; /* only box is clickable */
+}
+
+.df-coach.is-open{
+  display: block;
+}
+
+.df-coach-box{
+  pointer-events: auto;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #111827;
+  max-width: 220px;
+}
+
+.df-coach-text{
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.df-coach-btn{
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #4f46e5;
+  color: #ffffff;
+  cursor: pointer;
+  width: 100%;
+}
+
+.df-coach-btn:hover{
+  filter: brightness(1.05);
+}
+
+/* arrow pointing to the button */
+.df-coach-arrow{
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 10px solid #ffffff;
+  top: -10px;
+  left: 24px;
+  filter: drop-shadow(0 -2px 2px rgba(0,0,0,0.15));
+}
+
+
+/* ========= Filter controls ========= */
+
+.filters-bar {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 0 10px;
+  background: transparent;           
+  display: flex;
+  justify-content: center;           
+  align-items: center;
+}
+
+.filters-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;                 
+  white-space: nowrap;               
+  max-width: 100%;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 10px;
+  color: #ffffff;
+}
+
+.filter-select {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.35);
+}
+
+/* ====================================================== */
+
+/* ======== Dashboard Grid (2×2) ======== */
+.dashboard-wrap {
+  width: 100vw;
+  height: calc(100vh - var(--topbar-h));
+  padding: var(--gap);
+  box-sizing: border-box;
+}
+
+.dashboard {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap);
+}
+
+/* ===== Panel (each quadrant) ===== */
+.panel {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: 0 6px 18px rgba(0,0,0,.08);
+  padding: 12px;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  min-height: 0;
+}
+
+/* Chart holder fills the panel */
+.chart {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  min-height: 0;
+}
+
+/* Any SVG appended will fill the panel nicely */
+.chart > svg {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* ========== Time-series chart styling ========== */
+
+.ts-chart-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Tooltip */
+.ts-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #111827;
+  opacity: 0;
+  z-index: 2000;
+  transition: opacity .12s ease-in-out, transform .08s ease-out;
+}
+.ts-tooltip .title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.ts-tooltip .dim {
+  color: #6b7280;
+}
+
+/* Axes & grid */
+.ts-x-axis path, .ts-y-axis path {
+  stroke: #cbd5e1;
+}
+.ts-x-axis line, .ts-y-axis line {
+  stroke: #e5e7eb;
+}
+.ts-grid-x line, .ts-grid-y line {
+  stroke: #e5e7eb;
+  stroke-opacity: 0.7;
+}
+.ts-grid-x path, .ts-grid-y path {
+  stroke: none;
+}
+.ts-x-axis text, .ts-y-axis text {
+  fill: #4b5563;
+  font-size: 11px;
+}
+
+/* Lines & areas */
+.ts-area {
+  fill-opacity: 0.18;
+}
+.ts-line {
+  fill: none;
+  stroke-width: 2;
+}
+.ts-forecast-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  opacity: 0.85;
+}
+
+/* Points */
+.ts-points circle {
+  stroke: #ffffff;
+  stroke-width: 0.8;
+  cursor: pointer;
+}
+
+/* Legend */
+.ts-legend {
+  font-size: 11px;
+}
+.ts-legend-item {
+  cursor: pointer;
+}
+.ts-legend-item rect {
+  rx: 3;
+  ry: 3;
+}
+
+/* Title */
+.ts-title {
+  font-size: 16px;
+  font-weight: 600;
+  fill: #111827;
+}
+
+/* ====================================================== */
+
+/* ===== Map panel ===== */
+.legend-wrap {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: 12px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+  pointer-events: none; 
+}
+.legend-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Map tooltip */
+.map-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #111827;
+  opacity: 0;
+  z-index: 3000;
+  transition: opacity 0.12s ease-in-out, transform 0.08s ease-out;
+}
+.map-tooltip b {
+  font-weight: 700;
+}
+
+.map-title {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  pointer-events: none;
+}
+
+/* Map zoom buttons (+ / -) */
+.map-zoom-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.map-zoom-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #d4d4d8;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  color: #111827;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.map-zoom-btn:hover {
+  background: #e5f0ff;
+}
+
+.map-zoom-btn:active {
+  transform: translateY(1px);
+}
+
+/* ====================================================== */
+
+/* ===== Feature vs Price scatter (panel 3) ===== */
+
+.sc-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.sc-chart-area {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 260px;
+  width: 100%;
+}
+
+.sc-controls {
+  flex: 0 0 auto;
+  padding: 8px 16px 10px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sc-controls-left,
+.sc-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.sc-select {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #111827;
+  outline: none;
+}
+
+.sc-select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.35);
+}
+
+.sc-autoplay-btn {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sc-autoplay-btn.on {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4338ca;
+}
+
+.sc-autoplay-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* chart look */
+.sc-x-axis path,
+.sc-y-axis path {
+  stroke: #cbd5e1;
+}
+
+.sc-x-axis line,
+.sc-y-axis line {
+  stroke: #e5e7eb;
+}
+
+.sc-grid-x line,
+.sc-grid-y line {
+  stroke: #e5e7eb;
+  stroke-opacity: 0.7;
+}
+
+.sc-grid-x path,
+.sc-grid-y path {
+  stroke: none;
+}
+
+.sc-x-axis text,
+.sc-y-axis text {
+  fill: #4b5563;
+  font-size: 11px;
+}
+
+.sc-title {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #111827;
+}
+
+/* points */
+.sc-points circle {
+  stroke: #ffffff;
+  stroke-width: 0.7;
+  cursor: pointer;
+}
+
+/* legend */
+.sc-legend {
+  font-size: 11px;
+}
+
+.sc-legend-item {
+  cursor: pointer;
+}
+
+.sc-legend-item rect {
+  rx: 3;
+  ry: 3;
+}
+
+/* tooltip */
+.sc-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #111827;
+  opacity: 0;
+  z-index: 2500;
+  transition: opacity 0.12s ease-in-out, transform 0.08s ease-out;
+}
+
+.sc-tooltip .title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.sc-tooltip .dim {
+  color: #6b7280;
+}
+
+.sc-tooltip .legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* ====================================================== */
+
+/* ===== Panel 4: Median Price by Region ===== */
+
+.rp-chart-area {
+  flex: 1 1 auto;
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+.rp-title {
+  font-size: 15px;
+  font-weight: 600;
+  fill: #111827;
+}
+
+.rp-x-axis path,
+.rp-y-axis path {
+  stroke: #adc8e7;
+}
+
+.rp-x-axis line,
+.rp-y-axis line {
+  stroke: #bdcceb;
+}
+
+.rp-y-axis text,
+.rp-x-axis text {
+  fill: #4b5563;
+  font-size: 11px;
+}
+
+.rp-bar {
+  cursor: pointer;
+  rx: 5;
+  ry: 5;
+}
+
+.rp-bar:hover {
+  filter: brightness(1.05);
+}
+
+/* Tooltip for region bar chart */
+.rp-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 8px 18px rgba(15,23,42,0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #111827;
+  opacity: 0;
+  z-index: 2500;
+  transition: opacity 0.12s ease-in-out, transform 0.08s ease-out;
+}
+
+.rp-tooltip .title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.rp-tooltip .dim {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+/* =========================== End =========================== */
